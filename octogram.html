@@ -3,6 +3,7 @@
 <head>
 	<meta content="OCTOGRAM" property="og:title">
 	<meta content="WORDGAME" property="og:description">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 </description>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Mono">
 
@@ -20,6 +21,7 @@
 	
 	body{
 		background-color: #aaccaa;
+		padding-top: 70px;
 	}
 
 	body, button, input{
@@ -47,27 +49,39 @@
 		margin-right: auto;
 		display: block;
 		text-align: center;
-		
+		font-size: min(100px, 12vw);
 	}
 
 	.greyed{
 		background-color: #99cc99;
-		border: 10px solid #557755;
+		border: 3px solid #557755;
 		color: #557755;
 	}
 
 	.comp{
 		background-color: #cccc77;
-		border: 10px solid #555511;
+		border: 3px solid #555511;
 		color: #555511;
 	}
 
 	body button.levelbut{
-		margin-top: 10px;
-		margin-left: 10px;
-		height: 150px;
-		width:150px;
-		
+		margin: 5px;
+		height: calc(20vw - 10px);
+		width: calc(20vw - 10px);
+		font-size: 3vw;
+		overflow: hidden;
+	}
+
+	button.levelbut .medium{
+		font-size: 7vw;
+	}
+
+	button.levelbut .tiny{
+		font-size: 2vw;
+	}
+
+	button.levelbut .somewhattiny{
+		font-size: 2.5vw;
 	}
 
 	body button.little{
@@ -96,14 +110,16 @@
 	}
 
 	.levelrow{
-		white-space:nowrap;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
 	}
 
 	body button {
-		border-width: 10px;
+		border-width: 3px;
 		background-color: #77aa77;
 		border-radius: 10px;
-		border: 10px solid #113311;
+		border: 3px solid #113311;
 	}
 
 	body div{
