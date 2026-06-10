@@ -52,6 +52,10 @@
 		font-size: min(100px, 12vw);
 	}
 
+	.gametitle {
+		font-size: min(100px, 20vw);
+	}
+
 	.greyed{
 		background-color: #99cc99;
 		border: 3px solid #557755;
@@ -463,18 +467,9 @@ loadlevel = (i) => {
 		return;
 	}
 	document.getElementById("game").innerHTML = `
-	<div class = "little">Progress: ${progress} ✔</div>
-	<button class = "little topright2" id = "LEVELMAP"> Level Map </button>
-	<button class = "little topright" id = "MAINMENU"> Main Menu </button> <br>
 	<div> ${levels[i].gram} </div>
 	<input id = "input"> </input><br>
-	<div>
-	<button class = "little ${i>0 && levels[i-1].gram?"":"greyed"}" id = "PREVIOUS" style="position: relative;top: 50%;transform: translateY(-50%);"> ← Previous </button>
-	${levels[i].z}
-	<button class = "little ${levels[i].gram != "FINALLVL" && levels[i+1].gram?"":"greyed"}" id = "ULTERIOR" style="position: relative;top: 50%;transform: translateY(-50%);"> Next → </button>
-	</div>
-	
-
+	<button class = "menubut" id = "BACK"> ← Back </button>
 	`
 	document.getElementById("input").focus();
 	document.getElementById("input").onchange = (e) => {
@@ -490,30 +485,14 @@ loadlevel = (i) => {
 			levels[i].completed = true;
 			save();
 			if(levels[i].gram == "FINALLVL") loadending();
-			else loadlevel(i+1);
+			else loadlevelmenu();
 		}else{
 			e.target.value = "";
 		}
 	}
 
-	document.getElementById("LEVELMAP").onclick = () => {
+	document.getElementById("BACK").onclick = () => {
 		loadlevelmenu()
-
-	}
-
-	document.getElementById("MAINMENU").onclick = () => {
-		loadmainmenu()
-
-	}
-
-	document.getElementById("PREVIOUS").onclick = () => {
-		if(i>0 && levels[i-1].gram)loadlevel(i-1)
-
-	}
-
-	document.getElementById("ULTERIOR").onclick = () => {
-		if(levels[i].gram != "FINALLVL" && levels[i+1].gram)loadlevel(i+1)
-
 	}
 }
 
@@ -569,7 +548,7 @@ loadcredits = () => {
 
 loadmainmenu = () => {
 	document.getElementById("game").innerHTML = `
-	<div> Octogram </div>
+	<div class="gametitle"> Octogram </div>
 	<button class = "menubut" id = "PLAYGAME"> Play </button>
 	<button class = "menubut ${progress == 0?"greyed":""}" id = "CONTINUE"> Continue </button>
 	<button class = "menubut" id = "SETTINGS"> Settings </button>
