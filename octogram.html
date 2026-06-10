@@ -19,6 +19,14 @@
 <style>
 
 	
+	:root {
+		--color-wordplay:   #cc3333;
+		--color-definition: #117788;
+	}
+
+	.wp  { color: var(--color-wordplay); }
+	.def { color: var(--color-definition); }
+
 	body{
 		background-color: #aaccaa;
 		padding-top: 70px;
@@ -170,8 +178,13 @@
 	</style>
 <script>
 
+		// [text] = definition (teal), {text} = wordplay (red)
+		formatClue = (s) => s
+			.replace(/\[([^\]]+)\]/g, "<span class='def'>$1</span>")
+			.replace(/\{([^\}]+)\}/g, "<span class='wp'>$1</span>");
+
 levels = [
-	{ gram: "This is a test for a long long clue that should fit in the phone page without scrolling.", ans: "okay", unlocked: true },
+	{ gram: "This [cat] can {fry & ski}", ans: "frisky", unlocked: true },
   {required: 1},
 	{ gram: "This is a shorter clue like ten words.", ans: "open,opened" },
 	{gram: "UNUNTRUE", ans: "true"},
@@ -474,7 +487,7 @@ loadlevel = (i) => {
 		return;
 	}
 	document.getElementById("game").innerHTML = `
-	<div class="clue"> ${levels[i].gram} </div>
+	<div class="clue"> ${formatClue(levels[i].gram)} </div>
 	<input id = "input"> </input><br>
 	<button class = "menubut" id = "BACK"> ← Back </button>
 	`
