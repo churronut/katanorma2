@@ -127,11 +127,10 @@
 	}
 
 	.explanation {
-		font-size: min(50px, 6vw);
+		font-size: min(40px, 5vw);
 		padding: 20px 30px;
 		line-height: 1.3;
 		color: #335533;
-		font-style: italic;
 	}
 
 	p{
@@ -216,7 +215,7 @@
 	</style>
 <script>
 
-DEBUG_REVEAL = false; // set true to always show Reveal button for playtesting
+				DEBUG_REVEAL = true; // set true to always show Reveal button for playtesting
 
 			// [text] = definition (teal), {text} = wordplay (red), \n = new line
 		formatClue = (s) => s
@@ -231,39 +230,38 @@ DEBUG_REVEAL = false; // set true to always show Reveal button for playtesting
 // Multiple accepted answers: separate with commas inside quotes
 // New lines in explanations: use \n
 // ============================================================
-CLUES_CSV = `This [cat] can {fry & ski},Frisky,"Anagram of {fry} and {ski} is [Frisky]!\nIMPORTANT:\n{Red} parts of the clue indicate {wordplay}.\n\nIt could be {anagrams}, {translations}, {hidden words inside a phrase} etc."
-{Madam I'm} [your son],Adam,"Madam I'm Adam!\n\nIMPORTANT:\nThe [blue] part is the definition or category.\n\nIt's about the meaning, not the wordplay.\n\nSometimes it's omitted so the clue is more difficult."
-[A professor] in {Los Angeles},La,"Los Angeles initials are LA, and Aunty La is a professor.\n\nAll answers are [kata nama khas] in this game"
-[Son] who always takes care {first of diet and nutrition},"Dan,Danial","The first letters of ""diet and nutrition"" are DAN, who is your son.\n\nThe whole sentence is also the clue sometimes."
-{Vely wealthy} cat,Richvel,Geram
+					CLUES_CSV = `This [cat] can {fry & ski},Frisky,"Anagram of {fry} and {ski} is [Frisky]!\n\n{Red} words indicate {wordplay}.\n\nIt could be {anagrams}, {translations}, {hidden words inside a phrase} etc."
+{Madam I'm} [your son],Adam,Madam I'm Adam! Adam is your [son]. \n\nThe [blue] words is the definition or category.
+[A professor] in {Los Angeles},La,"Los Angeles initials are {LA}, and Aunty La is [a professor]"
+[Son] who always takes care {first of diet and nutrition},"Dan,Danial","The first letters of ""diet and nutrition"" are DAN, who is your son.\n\nThe whole sentence is also the clue sometimes!"
+{Vely wealthy} cat,Richvel,"Wealthy is another word for {Rich}, combined with Vel in {Vely} gives Richvel. Geram!"
 Too late to {alter wrong} [gendered cat's name],Walter,"Walter is hidden in {alter w}, and she was named the wrong gender."
-{Beach} is still {ok} [with trees as old as Dan],Bachok,{Beach} and {ok} gives {Bachok}
-[Niece] made a bruschetta dip from {salsa & basil without as} much trouble,Salsabil,"Salsa Basil, ""without as"" means removing A and S, giving Salsabil, your niece"
-His {fast car is without cats},Faris,Removing 'cats' from {fa(st ca)r is} gives Faris
+{Beach} is still {ok} [with trees as old as Dan],Bachok,"{Beach} and {ok} gives {Bachok}, the place with trees the same age as Dan"
+[Niece] made a bruschetta dip from {salsa & basil without as} much trouble,Salsabil,"Salsabasil, without {as} gives [Salsabil] who is your niece"
+[Niece] {Anna surrounded by the two letters surrounding i in the alphabet}.,Jannah,The two letters surrounding I are {H} and {J}. Anna surrounded by J and H is [Jannah]
+His {fast car is without cats},Faris,Removing 'cats' from {fa(st ca)r is} gives [Faris]
 "Geram cat involved in {true scuffle, had no escu}ses",Truffle,"""True scuffle"" without the ""escu"" is {Truffle}, a [geram cat]"
-[Brother] who was {champion in BM} competition,Johan,Johan means winner in BM
+[Brother] who was {champion in BM} competition,Johan,"Champion in BM is {Johan}, your [brother]"
 {Sailor man} [groundskeeper],Popeye,"Popeye took care of Bachok, but is also the sailor man"
-My {amortised loan} hiding [a cat],"Morty,Morti","""morti"" is hiding in {amortised}"
-"{Aha, is} she [related to you]?","Aisha,Aishah",Aunty Aisha is related to you
-{Cina} [sister] {loves you},Aini,Love you is 'ai ni' in chinese
-He goes to {m}asjid in {azan} time,Azman,m in azan is Azman
-{Endless}ly {amazing} [son],Nazim,"""amazing"" without the ends is ""mazin"", anagram of ""Nazim"""
-{Ouch}! Ve{rr}y sharp claws!,Churro,Geram big ears
-Your {wise young} [aunty],Siew Yoong,"""wise young"" is anagram of your aunty ""siew yoong"". Actually not precisely but you still got it"
+My {amortised loan} hiding [a cat],"Morty,Morti",[Morty] is hiding in {amortised}
+"{Aha, is} she [related to you]?","Aisha,Aishah","""Aha is"" is rearranged into [Aisha], your sister [related to you]"
+{Cina} [sister] {loves you},Aini,"""loves you"" in Chinese is {ai ni}, your [sister]"
+He goes to {m}asjid in {azan} time,Azman,Putting m in azan gives [Azman]
+{Endless}ly {amazing} [son],Nazim,"""amazing"" without the ends is ""mazin"", anagram of [Nazim]"
+{Ouch}! Ve{rr}y sharp claws!,Churro,"""Ouch rr"" rearranged gives [Churro]. Geram big ears!"
+Your {wise young} [aunty],Siew Yoong,"""wise young"" is anagram of your aunty ""siew yoong"". Almost, haha"
 [Famous cat] sings better than {most even seek} to,"Cat Stevens,Stevens","Cat Stevens is a famous singer. Stevens is hidden in ""mo{st even s}eek"". Haha"
 [Uncle] wore some {odd lettered khakis},Kai,"The odd letters in {k}h{a}k{i}s is ""kai"", your [uncle]!"
-[Wanita] yang mana on the {line? Nada} [suaranya merdu]!,Deanna,"Deanna is an anagram hidden in ""ne? nada"""
-[Niece] {Anna surrounded by the two letters surrounding i in the alphabet}.,Jannah,The two letters surrounding i are H and J. Anna surrounded by J and H is Jannah
+[Wanita] yang mana on the {line? Nada} [suaranya merdu]!,Deanna,"""ne? nada"" rearranged gives [Deanna]"
 "{Ahh}, [she] loves to eat {nasi} dagang","Hasinah,Shina",Aunty Shina's favourite nasi is nasi dagang
 [Anak] {zirafah mengejar keluar ar}nab,Hafiz,"Well done! ""zirafah"" chasing away the ""ar"" is ""zifah"" which is anagram of ""Hafiz"""
-"[Niece], done with medicine, {retired in Malay} state","Sara,Sarah",Retired in Malay is Sara
-{Malay new town},"Kota Bharu,Kota Baru",New Town is Kota Bharu in malay
-{Cheap} [ginger],Peach,Peach is a ginger cat!
+"[Niece], done with medicine, {retired in Malay} state","Sara,Sarah",Retired in Malay is [Sara]
+{Malay new town},"Kota Bharu,Kota Baru",New Town is [Kota Bharu] in malay
+{Cheap} [ginger],Peach,Peach is a [ginger] cat!
 {Unta mantap sebar rasuah} di [tempat] ini,Pasar Besar Taman Tun,"This was a big anagram, well done. Also totally nonsense haha"
-Arabic {easy-going} [nephew],Yasir,"Yasir in Arabic can mean ""become easy"""
-[Brother's] name has a silent z,"Zahed,Yaik",Uncle Yaik or Uncle Zahed
-Grand-niece is {a ray} of light,Yara,
-Niece sees {a rain}bow,Naira,
+Arabic {easy-going} [nephew],Yasir,"Yasir in Arabic can mean ""become [easy]"""
+[Brother's] name has a silent z,"Zahed,Yaik",Uncle [Yaik] or Uncle Zahed both solve this clue
+Grand-niece is {a ray} of light,Yara,"""A ray"" backwards is Yara, your [grand-niece]"
 {No ma} is bette{r} than her!,Norma,Game finished!\n\nHappy birthday [Mama]!`;
 
 // Parses the CSV and builds the levels array.
@@ -489,6 +487,11 @@ loadlevel = (i) => {
 	`
 
 	revealSolved = () => {
+		if (!levels[i].completed) {
+			levels[i].completed = true;
+			progress++;
+			save();
+		}
 		rawAns = levels[i].ans.split(',')[0];
 		document.getElementById("input").value = rawAns.replace(/\b\w/g, c => c.toUpperCase());
 		document.getElementById("input").style.backgroundColor = "#dddd88";
@@ -520,7 +523,7 @@ loadlevel = (i) => {
 		document.getElementById("explanation").innerHTML = `<div class="explanation"><b>Solved!</b>${expText ? "<br><br>" + expText : ""}</div>`;
 	}
 
-	if (levels[i].completed) document.getElementById("reveal").onclick = revealSolved;
+	if (levels[i].completed || DEBUG_REVEAL) document.getElementById("reveal").onclick = revealSolved;
 
 	document.getElementById("input").focus();
 	document.getElementById("input").onchange = (e) => {
