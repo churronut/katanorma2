@@ -1,6 +1,7 @@
 <!doctype html>
 <html>
 <head>
+	<meta charset="UTF-8">
 	<meta content="OCTOGRAM" property="og:title">
 	<meta content="WORDGAME" property="og:description">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -111,9 +112,16 @@
 
 	#back-fixed {
 		position: fixed;
-		bottom: 20px;
-		left: 50%;
-		transform: translateX(-50%);
+		top: 10px;
+		right: 10px;
+		font-size: min(60px, 7vw);
+		white-space: nowrap;
+	}
+
+	#reveal {
+		position: fixed;
+		top: 10px;
+		left: 10px;
 		font-size: min(60px, 7vw);
 		white-space: nowrap;
 	}
@@ -192,16 +200,30 @@
     outline: none;
 }
 
+	@keyframes shake {
+		0%   { transform: translateX(0); }
+		20%  { transform: translateX(-8px); }
+		40%  { transform: translateX(8px); }
+		60%  { transform: translateX(-5px); }
+		80%  { transform: translateX(5px); }
+		100% { transform: translateX(0); }
+	}
+
+	.shake {
+		animation: shake 0.4s ease;
+	}
+
 	</style>
 <script>
 
-		// [text] = definition (teal), {text} = wordplay (red)
+				// [text] = definition (teal), {text} = wordplay (red), \n = new line
 		formatClue = (s) => s
 			.replace(/\[([^\]]+)\]/g, "<span class='def'>$1</span>")
-			.replace(/\{([^\}]+)\}/g, "<span class='wp'>$1</span>");
+			.replace(/\{([^\}]+)\}/g, "<span class='wp'>$1</span>")
+			.replace(/\n/g, "<br>");
 
 levels = [
-	{ gram: "This [cat] can {fry & ski}", ans: "frisky", unlocked: true, exp: "{Red} parts of the clue indicate wordplay! It could be anagrams, like here, or translations, or hidden words inside a phrase." },
+	{ gram: "This [cat] can {fry & ski}", ans: "frisky", unlocked: true, exp: "{Red} parts of the clue indicate {wordplay}.\n\n It could be {anagrams}, {translations}, {hidden words inside a phrase} etc." },
   {required: 1},
 	{ gram: "This is a shorter clue like ten words.", ans: "open,opened" },
 	{gram: "UNUNTRUE", ans: "true"},
@@ -510,10 +532,23 @@ loadlevel = (i) => {
 	<div id="explanation"></div>
 	<br><br><br><br>
 	<button id="back-fixed"> ← Back </button>
+	${levels[i].completed ? `<button id="reveal">Reveal</button>` : ""}
 	`
+
+	revealSolved = () => {
+		document.getElementById("input").value = levels[i].ans.split(',')[0];
+		document.getElementById("input").style.backgroundColor = "#dddd88";
+		document.getElementById("input").disabled = true;
+		document.getElementById("cluebox").style.backgroundColor = "#dddd88";
+		document.getElementById("explanation").innerHTML = `<div class="explanation"><b>Solved!</b>${levels[i].exp ? "<br><br>" + formatClue(levels[i].exp) : ""}</div>`;
+	}
+
+	if (levels[i].completed) document.getElementById("reveal").onclick = revealSolved;
+
 	document.getElementById("input").focus();
 	document.getElementById("input").onchange = (e) => {
-		if(levels[i].ans.split(',').includes(e.target.value.toLowerCase()) || (levels[i].gram=="DDXXSINX" &&  e.target.value.toLowerCase().includes("+") && e.target.value.toLowerCase().includes("sin") &&  e.target.value.toLowerCase().includes("cos")) || (levels[i].gram == "BEEMOVIE" && e.target.value.toLowerCase().includes("it one of your special skills"))){
+		val = e.target.value.trim().toLowerCase();
+		if (levels[i].ans.split(',').includes(val) || (levels[i].gram == "DDXXSINX" && val.includes("+") && val.includes("sin") && val.includes("cos")) || (levels[i].gram == "BEEMOVIE" && val.includes("it one of your special skills"))) {
 			bootout = false;
 			if(!levels[i].completed){
 				progress++;
@@ -526,12 +561,11 @@ loadlevel = (i) => {
 			if (levels[i].gram == "FINALLVL") {
 				loadending();
 			} else {
-				document.getElementById("input").style.backgroundColor = "#dddd88";
-				document.getElementById("input").disabled = true;
-				document.getElementById("cluebox").style.backgroundColor = "#dddd88";
-				document.getElementById("explanation").innerHTML = `<div class="explanation"><b>Solved!</b>${levels[i].exp ? "<br><br>" + formatClue(levels[i].exp) : ""}</div>`;
+				revealSolved();
 			}
-		}else{
+		} else {
+			e.target.classList.add("shake");
+			setTimeout(() => e.target.classList.remove("shake"), 400);
 			e.target.value = "";
 		}
 	}
