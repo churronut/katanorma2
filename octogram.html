@@ -390,7 +390,9 @@ hackthing = (x, y) => {
 							return a;
 						}
 
-loadlevelmenu = () => {
+levelMenuScroll = 0;
+
+loadlevelmenu = (restoreScroll = false) => {
 	s = `<div class = "little">Solved: ${progress} ✔</div><button class = "little topright" id = "MAINMENU"> Menu </button> <div class="levelrow">`;
 	z = 0;
 	r = 0;
@@ -444,9 +446,9 @@ loadlevelmenu = () => {
 	}
 	s += `</div>`
 	document.getElementById("game").innerHTML = s;
+	if (restoreScroll) window.scrollTo(0, levelMenuScroll);
 	document.getElementById("MAINMENU").onclick = () => {
 		loadmainmenu(0)
-
 	}
 }
 
@@ -475,6 +477,7 @@ loadending = () => {
 
 
 loadlevel = (i) => {
+	levelMenuScroll = window.scrollY;
 	if(!levels[i].gram){
 		loadlevelmenu();
 		return;
@@ -550,7 +553,7 @@ loadlevel = (i) => {
 	}
 
 	document.getElementById("back-fixed").onclick = () => {
-		loadlevelmenu()
+		loadlevelmenu(true)
 	}
 }
 
