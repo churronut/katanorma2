@@ -35,7 +35,7 @@
 
 	body, button, input{
 		font-family: "Fira Mono Bold", monospace;
-		font-size: 50px;
+		font-size: 40px;
 		color: #113311;
 	}
 
@@ -58,11 +58,11 @@
 		margin-right: auto;
 		display: block;
 		text-align: center;
-		font-size: min(100px, 12vw);
+		font-size: min(100px, 10vw);
 	}
 
 	.gametitle {
-		font-size: min(100px, 20vw);
+		font-size: min(100px, 15vw);
 	}
 
 	.clue {
@@ -217,52 +217,54 @@
 
 				DEBUG_REVEAL = true; // set true to always show Reveal button for playtesting
 
-			// [text] = definition (teal), {text} = wordplay (red), \n = new line
+																			// [text] = definition (teal), {text} = wordplay (red)
 		formatClue = (s) => s
 			.replace(/\[([^\]]+)\]/g, "<span class='def'>$1</span>")
-			.replace(/\{([^\}]+)\}/g, "<span class='wp'>$1</span>")
-			.replace(/\n/g, "<br>");
+			.replace(/\{([^\}]+)\}/g, "<span class='wp'>$1</span>");
 
 // ============================================================
 // TO UPDATE CLUES: replace the CSV text below between the
 // backticks. Three columns: clue, answer(s), explanation
 // Use [brackets] for teal, {braces} for red in clue/explanation
 // Multiple accepted answers: separate with commas inside quotes
-// New lines in explanations: use \n
+																// New lines in explanations: use <br>  (NOT \n — that breaks CSV parsing!)
 // ============================================================
-					CLUES_CSV = `This [cat] can {fry & ski},Frisky,"Anagram of {fry} and {ski} is [Frisky]!\n\n{Red} words indicate {wordplay}.\n\nIt could be {anagrams}, {translations}, {hidden words inside a phrase} etc."
-{Madam I'm} [your son],Adam,Madam I'm Adam! Adam is your [son]. \n\nThe [blue] words is the definition or category.
+																					CLUES_CSV = `This [cat] can {fry & ski},Frisky,"Anagram of {fry} and {ski} is [Frisky]!<br><br>{Red} words indicate {wordplay}.<br><br>It could be {anagrams}, {translations}, {hidden words inside a phrase} etc."
+{Madam I'm} [your son],Adam,Madam I'm Adam! Adam is your [son]. <br><br>The [blue] words is the definition or category.
 [A professor] in {Los Angeles},La,"Los Angeles initials are {LA}, and Aunty La is [a professor]"
-[Son] who always takes care {first of diet and nutrition},"Dan,Danial","The first letters of ""diet and nutrition"" are DAN, who is your son.\n\nThe whole sentence is also the clue sometimes!"
-{Vely wealthy} cat,Richvel,"Wealthy is another word for {Rich}, combined with Vel in {Vely} gives Richvel. Geram!"
-Too late to {alter wrong} [gendered cat's name],Walter,"Walter is hidden in {alter w}, and she was named the wrong gender."
+[Son] who always takes care {first of diet and nutrition},"Dan,Danial","The first letters of ""diet and nutrition"" are DAN, who is your son.<br><br>The whole sentence is also the clue sometimes!"
+[Aunty Aisha's] {vely wealthy} [cat],Richvel,"Wealthy is another word for {Rich}, combined with Vel in {Vely} gives Richvel. Geram!"
+{A shop house} we all used to [gather at every weekend],Opahs House,"Anagram of ""A shop"" is Opahs, where we used to [gather every weekend]"
+Too late to {alter wrong} [gendered cat's name],Walter,"Walter is hidden in {alter w}, and she was named the wrong gender"
 {Beach} is still {ok} [with trees as old as Dan],Bachok,"{Beach} and {ok} gives {Bachok}, the place with trees the same age as Dan"
 [Niece] made a bruschetta dip from {salsa & basil without as} much trouble,Salsabil,"Salsabasil, without {as} gives [Salsabil] who is your niece"
+Grand-niece is {a ray} of light,Yara,"""A ray"" backwards is Yara, your [grand-niece]"
 [Niece] {Anna surrounded by the two letters surrounding i in the alphabet}.,Jannah,The two letters surrounding I are {H} and {J}. Anna surrounded by J and H is [Jannah]
+"{Aha, is} she [related to you]?","Aisha,Aishah","""Aha is"" is rearranged into Aunty [Aisha], your sister [related to you]"
 His {fast car is without cats},Faris,Removing 'cats' from {fa(st ca)r is} gives [Faris]
+{Malay new town},"Kota Bharu,Kota Baru",New Town is [Kota Bharu] in malay
 "Geram cat involved in {true scuffle, had no escu}ses",Truffle,"""True scuffle"" without the ""escu"" is {Truffle}, a [geram cat]"
-[Brother] who was {champion in BM} competition,Johan,"Champion in BM is {Johan}, your [brother]"
-{Sailor man} [groundskeeper],Popeye,"Popeye took care of Bachok, but is also the sailor man"
+{Fit handy} [daughter-in-law],Fathin,"""Fit han"" is an anagram of Fathin, your [daughter-in-law]"
+[Brother] who was {champion in BM} competition,Johan,"Champion in BM is Uncle {Johan}, your [brother]"
+{Sailor man} [groundskeeper],Popeye,"Popeye took care of {Bachok}, but is also the sailor man"
 My {amortised loan} hiding [a cat],"Morty,Morti",[Morty] is hiding in {amortised}
-"{Aha, is} she [related to you]?","Aisha,Aishah","""Aha is"" is rearranged into [Aisha], your sister [related to you]"
-{Cina} [sister] {loves you},Aini,"""loves you"" in Chinese is {ai ni}, your [sister]"
-He goes to {m}asjid in {azan} time,Azman,Putting m in azan gives [Azman]
+{Cina} [sister] {loves you},Aini,"""loves you"" in Chinese is Aunty {ai ni}, your [sister]"
+He goes to {m}asjid in {azan} time,Azman,Putting m in azan gives Papa [Azman]
 {Endless}ly {amazing} [son],Nazim,"""amazing"" without the ends is ""mazin"", anagram of [Nazim]"
 {Ouch}! Ve{rr}y sharp claws!,Churro,"""Ouch rr"" rearranged gives [Churro]. Geram big ears!"
+[Daughter-in-law] with {cahaya} mata,Nur,Nur is light in Arabic and the only one with a [cahaya mata] or anak (not the only one for long Insha Allah)
 Your {wise young} [aunty],Siew Yoong,"""wise young"" is anagram of your aunty ""siew yoong"". Almost, haha"
-[Famous cat] sings better than {most even seek} to,"Cat Stevens,Stevens","Cat Stevens is a famous singer. Stevens is hidden in ""mo{st even s}eek"". Haha"
+[Famous cat] sings better than {most even seek} to,"Cat Stevens,Stevens","Cat Stevens is a famous singer. Stevens is hidden in ""mo{st even s}eek"". Not real cat Haha"
 [Uncle] wore some {odd lettered khakis},Kai,"The odd letters in {k}h{a}k{i}s is ""kai"", your [uncle]!"
 [Wanita] yang mana on the {line? Nada} [suaranya merdu]!,Deanna,"""ne? nada"" rearranged gives [Deanna]"
-"{Ahh}, [she] loves to eat {nasi} dagang","Hasinah,Shina",Aunty Shina's favourite nasi is nasi dagang
+"{Ahh}, [she] loves to eat {nasi} dagang","Hasinah,Shina",Aunty Shina's favourite {nasi} is nasi dagang
 [Anak] {zirafah mengejar keluar ar}nab,Hafiz,"Well done! ""zirafah"" chasing away the ""ar"" is ""zifah"" which is anagram of ""Hafiz"""
 "[Niece], done with medicine, {retired in Malay} state","Sara,Sarah",Retired in Malay is [Sara]
-{Malay new town},"Kota Bharu,Kota Baru",New Town is [Kota Bharu] in malay
 {Cheap} [ginger],Peach,Peach is a [ginger] cat!
 {Unta mantap sebar rasuah} di [tempat] ini,Pasar Besar Taman Tun,"This was a big anagram, well done. Also totally nonsense haha"
 Arabic {easy-going} [nephew],Yasir,"Yasir in Arabic can mean ""become [easy]"""
 [Brother's] name has a silent z,"Zahed,Yaik",Uncle [Yaik] or Uncle Zahed both solve this clue
-Grand-niece is {a ray} of light,Yara,"""A ray"" backwards is Yara, your [grand-niece]"
-{No ma} is bette{r} than her!,Norma,Game finished!\n\nHappy birthday [Mama]!`;
+{No ma} is bette{r} than her!,Norma,Game finished!<br><br>Happy birthday [Mama]!`;
 
 // Parses the CSV and builds the levels array.
 // First 2 clues form tier 1 (both must be solved), then groups of 3.
@@ -296,7 +298,7 @@ parseCSV = (csv) => {
 // How many extra completions are needed to unlock each successive tier.
 // Entry 0 = after tier 1 (the first 2 clues), entry 1 = after tier 2, etc.
 // The last entry is the requirement to unlock the final solo clue.
-TIER_REQUIREMENTS = [2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5];
+																															TIER_REQUIREMENTS = [2, 2, 2, 2, 2, 2, 2, 3, 2, 3, 3, 4];
 
 buildLevels = (csv) => {
 	rows = parseCSV(csv);
@@ -389,7 +391,7 @@ hackthing = (x, y) => {
 						}
 
 loadlevelmenu = () => {
-	s = `<div class = "little">Solved: ${progress} ✔</div><button class = "little topright" id = "MAINMENU"> Main Menu </button> <div class="levelrow">`;
+	s = `<div class = "little">Solved: ${progress} ✔</div><button class = "little topright" id = "MAINMENU"> Menu </button> <div class="levelrow">`;
 	z = 0;
 	r = 0;
 	opac = 100;
@@ -527,8 +529,9 @@ loadlevel = (i) => {
 
 	document.getElementById("input").focus();
 	document.getElementById("input").onchange = (e) => {
-		val = e.target.value.trim().toLowerCase();
-		if (levels[i].ans.split(',').includes(val) || (levels[i].gram == "DDXXSINX" && val.includes("+") && val.includes("sin") && val.includes("cos")) || (levels[i].gram == "BEEMOVIE" && val.includes("it one of your special skills"))) {
+		val = e.target.value.trim().toLowerCase().replace(/'/g, "");
+		answers = levels[i].ans.split(',').map(a => a.replace(/'/g, ""));
+		if (answers.includes(val) || (levels[i].gram == "DDXXSINX" && val.includes("+") && val.includes("sin") && val.includes("cos")) || (levels[i].gram == "BEEMOVIE" && val.includes("it one of your special skills"))) {
 			bootout = false;
 			if(!levels[i].completed){
 				progress++;
@@ -579,18 +582,18 @@ loadsettings = () => {
 loadcredits = () => {
 	document.getElementById("game").innerHTML = `
 	<div> <b>Credits</b></div>
-	<div> Game by Jack </div>
-	<div> Idea by Jack </div>
-	<div> Tested by Deus </div>
-	<div> Help from Deus </div>
-	<div class = "medium"> Alan </div>
-	<div class = "medium"> Anut </div>
-	<div class = "medium"> Jack </div>
-	<div class = "medium"> Jake </div>
-	<div class = "medium"> Joel </div>
-	<div class = "medium"> Lslo </div>
-	<div class = "medium"> Nick </div>
-	<div class = "medium"> Zara </div><br>
+	<br>
+	<div> Game by Hafiz</div>
+		<br>
+
+	<div> Test by Deanna</div>
+		<br>
+
+	<div> Original project by Jack Lance </div>
+		<br>
+
+	<div> Made for Mama</div>
+	<br>
 
 	<button id="MAINMENU"> Main Menu </button>
 	`
@@ -603,7 +606,7 @@ loadcredits = () => {
 
 loadmainmenu = () => {
 	document.getElementById("game").innerHTML = `
-	<div class="gametitle"> Octogram </div>
+	<div class="gametitle"> Kata Norma 2 </div>
 	<button class = "menubut" id = "PLAYGAME"> Play </button>
 	<button class = "menubut ${progress == 0?"greyed":""}" id = "CONTINUE"> Continue </button>
 	<button class = "menubut" id = "SETTINGS"> Settings </button>
