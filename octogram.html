@@ -216,7 +216,9 @@
 	</style>
 <script>
 
-				// [text] = definition (teal), {text} = wordplay (red), \n = new line
+DEBUG_REVEAL = false; // set true to always show Reveal button for playtesting
+
+			// [text] = definition (teal), {text} = wordplay (red), \n = new line
 		formatClue = (s) => s
 			.replace(/\[([^\]]+)\]/g, "<span class='def'>$1</span>")
 			.replace(/\{([^\}]+)\}/g, "<span class='wp'>$1</span>")
@@ -483,11 +485,12 @@ loadlevel = (i) => {
 	<div id="explanation"></div>
 	<br><br><br><br>
 	<button id="back-fixed"> ← Back </button>
-	${levels[i].completed ? `<button id="reveal">Reveal</button>` : ""}
+	${(levels[i].completed || DEBUG_REVEAL) ? `<button id="reveal">Reveal</button>` : ""}
 	`
 
 	revealSolved = () => {
-		document.getElementById("input").value = levels[i].ans.split(',')[0];
+		rawAns = levels[i].ans.split(',')[0];
+		document.getElementById("input").value = rawAns.replace(/\b\w/g, c => c.toUpperCase());
 		document.getElementById("input").style.backgroundColor = "#dddd88";
 		document.getElementById("input").disabled = true;
 		document.getElementById("cluebox").style.backgroundColor = "#dddd88";
