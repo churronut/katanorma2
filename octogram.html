@@ -293,22 +293,50 @@ parseCSV = (csv) => {
 	return rows;
 }
 
+// How many extra completions are needed to unlock each successive tier.
+// Entry 0 = after tier 1 (the first 2 clues), entry 1 = after tier 2, etc.
+// The last entry is the requirement to unlock the final solo clue.
+TIER_REQUIREMENTS = [2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5];
+
 buildLevels = (csv) => {
 	rows = parseCSV(csv);
 	out = [];
-	for (r = 0; r < rows.length; r++) {
-		clue = rows[r][0].trim();
-		ans  = (rows[r][1] || '').trim().toLowerCase();
-		exp  = (rows[r][2] || '').trim() || undefined;
+	let cumReq = 0;
+	let ri = 0;
+
+	rowToEntry = (row, first) => {
+		clue  = row[0].trim();
+		ans   = (row[1] || '').trim().toLowerCase();
+		exp   = (row[2] || '').trim() || undefined;
 		entry = { gram: clue, ans: ans };
 		if (exp) entry.exp = exp;
-		if (r === 0) entry.unlocked = true;
-		out.push(entry);
-		// after row 1: require 2 to unlock next tier
-		// then every 3 rows: require cumulative count
-		if (r === 1) out.push({ required: 2 });
-		else if (r >= 2 && (r - 2) % 3 === 2) out.push({ required: r + 1 });
+		if (first) entry.unlocked = true;
+		return entry;
 	}
+
+	// Tier 1: first 2 rows
+	out.push(rowToEntry(rows[0], true));
+	if (rows.length > 1) out.push(rowToEntry(rows[1]));
+	cumReq += TIER_REQUIREMENTS[ri++];
+	out.push({ required: cumReq });
+
+	// Middle tiers: rows 2 to second-to-last, in groups of 3
+	let r = 2;
+	while (r < rows.length - 1) {
+		let groupEnd = Math.min(r + 3, rows.length - 1);
+		for (; r < groupEnd; r++) out.push(rowToEntry(rows[r]));
+		if (r < rows.length - 1) {
+			cumReq += ri < TIER_REQUIREMENTS.length ? TIER_REQUIREMENTS[ri++] : 3;
+			out.push({ required: cumReq });
+		}
+	}
+
+	// Requirement to unlock the final solo clue
+	cumReq += ri < TIER_REQUIREMENTS.length ? TIER_REQUIREMENTS[ri++] : 1;
+	out.push({ required: cumReq });
+
+	// Final clue alone
+	out.push(rowToEntry(rows[rows.length - 1]));
 	out.push({});
 	return out;
 }
