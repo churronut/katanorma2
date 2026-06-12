@@ -463,7 +463,30 @@ loadlevel = (i) => {
 		document.getElementById("input").style.backgroundColor = "#dddd88";
 		document.getElementById("input").disabled = true;
 		document.getElementById("cluebox").style.backgroundColor = "#dddd88";
-		document.getElementById("explanation").innerHTML = `<div class="explanation"><b>Solved!</b>${levels[i].exp ? "<br><br>" + formatClue(levels[i].exp) : ""}</div>`;
+
+		isLastLevel = levels.slice(i + 1).every(l => !l.gram);
+		let expText = levels[i].exp ? formatClue(levels[i].exp) : "";
+
+		if (isLastLevel) {
+			totalClues = levels.filter(l => l.gram).length;
+			solvedClues = levels.filter(l => l.gram && l.completed).length;
+			allSolved = solvedClues === totalClues;
+			today = new Date();
+			withinDay = today <= new Date("2026-06-13T23:59:59");
+
+			expText = `Completion: <span class='def'><b>${solvedClues}/${totalClues}</b></span><br><br>`;
+			if (allSolved) {
+				expText += withinDay
+					? `Wow, all solved within a day. That's our Mama.<br><br>`
+					: `Wow, all complete!<br><br>`;
+			}
+			expText += `<b>Happy birthday Mama!</b><br><br>`;
+			expText += allSolved
+				? `Thank you for all the nice memories of all the people, places and cats.`
+				: `Thank you for playing!`;
+		}
+
+		document.getElementById("explanation").innerHTML = `<div class="explanation"><b>Solved!</b>${expText ? "<br><br>" + expText : ""}</div>`;
 	}
 
 	if (levels[i].completed) document.getElementById("reveal").onclick = revealSolved;
@@ -481,13 +504,7 @@ loadlevel = (i) => {
 			}
 			levels[i].completed = true;
 			save();
-			isLastLevel = levels.slice(i + 1).every(l => !l.gram);
-			if (isLastLevel) {
-				revealSolved();
-				setTimeout(loadending, 2000);
-			} else {
-				revealSolved();
-			}
+			revealSolved();
 		} else {
 			e.target.classList.add("shake");
 			setTimeout(() => e.target.classList.remove("shake"), 400);
