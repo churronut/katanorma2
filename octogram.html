@@ -481,8 +481,10 @@ loadlevel = (i) => {
 			}
 			levels[i].completed = true;
 			save();
-			if (levels[i].gram == "FINALLVL") {
-				loadending();
+			isLastLevel = levels.slice(i + 1).every(l => !l.gram);
+			if (isLastLevel) {
+				revealSolved();
+				setTimeout(loadending, 2000);
 			} else {
 				revealSolved();
 			}
